@@ -93,7 +93,7 @@ if result["status"] == "Optimal":
 
     # 画图区：先清理旧画布，防止滑动条刷新时卡顿重叠
     plt.clf()
-    plt.rcParams['font.sans-serif'] = ['sans-serif']
+    plt.rcParams['font.sans-serif'] = ["WenQuanYi Micro Hei",'sans-serif'] 
     plt.rcParams['axes.unicode_minus'] = False
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
