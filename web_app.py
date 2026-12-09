@@ -3,6 +3,8 @@ import pulp
 import math
 import random
 import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
+import urllib.request
 
 # 设置网页标题
 st.set_page_config(page_title="电-氢协同优化模型", layout="wide")
@@ -90,10 +92,18 @@ if result["status"] == "Optimal":
     col1.metric("最优总成本", f"{result['cost']:,.2f} 元")
     col2.metric("建议电解槽容量", f"{result['cap_elec']:.3f} MW")
     col3.metric("建议储氢容量", f"{result['cap_h2']:.3f} kg")
+    # 自动下载并加载中文字体
+font_url = "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
+font_path = "NotoSansCJKsc-Regular.otf"
+try:
+    urllib.request.urlretrieve(font_url, font_path)
+    fm.fontManager.addfont(font_path)
+    plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC']
+except Exception:
+    pass # 下载失败则回退到系统默认
 
     # 画图区：先清理旧画布，防止滑动条刷新时卡顿重叠
     plt.clf()
-    plt.rcParams['font.sans-serif'] = ["WenQuanYi Micro Hei",'sans-serif'] 
     plt.rcParams['axes.unicode_minus'] = False
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
