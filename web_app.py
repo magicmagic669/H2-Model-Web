@@ -106,9 +106,9 @@ if result["status"] == "Optimal":
     ax1.bar(hours, result["wind"], label='Wind', color='#2ca02c', alpha=0.8)
     ax1.bar(hours, result["pv"], bottom=result["wind"], label='Solar', color='#ff7f0e', alpha=0.8)
     bottom_thermal = [result["wind"][t] + result["pv"][t] for t in range(24)]
-    ax1.bar(hours, result["p_thermal"], bottom=bottom_thermal, label='火电出力', color='#7f7f7f', alpha=0.8)
-    ax1.plot(hours, result["load"], 'k--o', label='电负荷需求', linewidth=2)
-    ax1.plot(hours, result["p_elec"], 'r-s', label='电解槽耗电', linewidth=2)
+    ax1.bar(hours, result["p_thermal"], bottom=bottom_thermal, label='Thermal', color='#7f7f7f', alpha=0.8)
+    ax1.plot(hours, result["load"], 'k--o', label='Load', linewidth=2)
+    ax1.plot(hours, result["p_elec"], 'r-s', label='Electrolyzer', linewidth=2)
     ax1.set_ylabel('Power (MW)')
     ax1.set_title('24h Power Balance', fontsize=14, fontweight='bold')
     ax1.legend(loc='upper left')
@@ -117,9 +117,9 @@ if result["status"] == "Optimal":
     # 图2：氢气平衡
     ax2.bar(hours, result["h2_prod"], label='电解水制氢量', color='#1f77b4', alpha=0.8, width=0.6)
     ax2.plot(hours, result["h2_load"], 'k--', label='氢气需求', linewidth=2)
-    ax2.set_xlabel('时间 (小时)')
-    ax2.set_ylabel('氢气流量 (kg)')
-    ax2.set_title('一天 24 小时氢气生产与消耗', fontsize=14, fontweight='bold')
+    ax2.set_xlabel('Time(Hour)')
+    ax2.set_ylabel('H2 Flow (kg)')
+    ax2.set_title('24h Hydrogen Production', fontsize=14, fontweight='bold')
     ax2.legend(loc='upper left')
     ax2.grid(axis='y', linestyle='--', alpha=0.7)
 
