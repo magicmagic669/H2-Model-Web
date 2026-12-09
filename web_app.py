@@ -96,6 +96,8 @@ if result["status"] == "Optimal":
 font_url = "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
 font_path = "NotoSansCJKsc-Regular.otf"
 try:
+    import urllib.request  # 🌟 补上这一行
+    import matplotlib.font_manager as fm  # 🌟 补上这一行
     urllib.request.urlretrieve(font_url, font_path)
     fm.fontManager.addfont(font_path)
     plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC']
