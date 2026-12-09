@@ -115,8 +115,8 @@ if result["status"] == "Optimal":
     ax1.grid(axis='y', linestyle='--', alpha=0.7)
 
     # 图2：氢气平衡
-    ax2.bar(hours, result["h2_prod"], label='电解水制氢量', color='#1f77b4', alpha=0.8, width=0.6)
-    ax2.plot(hours, result["h2_load"], 'k--', label='氢气需求', linewidth=2)
+    ax2.bar(hours, result["h2_prod"], label='H2 Production', color='#1f77b4', alpha=0.8, width=0.6)
+    ax2.plot(hours, result["h2_load"], 'k--', label='H2 Demand', linewidth=2)
     ax2.set_xlabel('Time(Hour)')
     ax2.set_ylabel('H2 Flow (kg)')
     ax2.set_title('24h Hydrogen Production', fontsize=14, fontweight='bold')
