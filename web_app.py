@@ -92,19 +92,10 @@ if result["status"] == "Optimal":
     col1.metric("最优总成本", f"{result['cost']:,.2f} 元")
     col2.metric("建议电解槽容量", f"{result['cap_elec']:.3f} MW")
     col3.metric("建议储氢容量", f"{result['cap_h2']:.3f} kg")
-    # 自动下载并加载中文字体
-font_url = "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf"
-font_path = "NotoSansCJKsc-Regular.otf"
-try:
-    import urllib.request  # 🌟 补上这一行
-    import matplotlib.font_manager as fm  # 🌟 补上这一行
-    urllib.request.urlretrieve(font_url, font_path)
-    fm.fontManager.addfont(font_path)
-    plt.rcParams['font.sans-serif'] = ['Noto Sans CJK SC']
-except Exception:
-    pass # 下载失败则回退到系统默认
+   
 
     # 画图区：先清理旧画布，防止滑动条刷新时卡顿重叠
+    plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
     plt.clf()
     plt.rcParams['axes.unicode_minus'] = False
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
@@ -112,14 +103,14 @@ except Exception:
     hours = list(range(24))
     
     # 图1：电力平衡
-    ax1.bar(hours, result["wind"], label='风电出力', color='#2ca02c', alpha=0.8)
-    ax1.bar(hours, result["pv"], bottom=result["wind"], label='光伏出力', color='#ff7f0e', alpha=0.8)
+    ax1.bar(hours, result["wind"], label='Wind', color='#2ca02c', alpha=0.8)
+    ax1.bar(hours, result["pv"], bottom=result["wind"], label='Solar', color='#ff7f0e', alpha=0.8)
     bottom_thermal = [result["wind"][t] + result["pv"][t] for t in range(24)]
     ax1.bar(hours, result["p_thermal"], bottom=bottom_thermal, label='火电出力', color='#7f7f7f', alpha=0.8)
     ax1.plot(hours, result["load"], 'k--o', label='电负荷需求', linewidth=2)
     ax1.plot(hours, result["p_elec"], 'r-s', label='电解槽耗电', linewidth=2)
-    ax1.set_ylabel('功率 (MW)')
-    ax1.set_title('一天 24 小时电力供需平衡图', fontsize=14, fontweight='bold')
+    ax1.set_ylabel('Power (MW)')
+    ax1.set_title('24h Power Balance', fontsize=14, fontweight='bold')
     ax1.legend(loc='upper left')
     ax1.grid(axis='y', linestyle='--', alpha=0.7)
 
